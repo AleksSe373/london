@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discover London</title>
+    <style>
+        /* --- Baziniai Stiliai --- */
+        :root {
+            --navy: #001f3f;
+            --red: #ff4136;
+            --white: #ffffff;
+            --light-bg: #f4f4f4;
+            --text: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        /* --- Hero Sekcija --- */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 31, 63, 0.7), rgba(0, 31, 63, 0.7)), 
+                        url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-button {
+            background-color: var(--red);
+            color: var(--white);
+            padding: 15px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #cc0000;
+        }
+
+        /* --- Apie Sekcija --- */
+        .about {
+            padding: 80px 20px;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about h2 {
+            color: var(--navy);
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        /* --- Lankytinos Vietos (Grid) --- */
+        .attractions {
+            background-color: var(--light-bg);
+            padding: 80px 20px;
+        }
+
+        .attractions-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--navy);
+        }
+
+        .card h3 {
+            color: var(--navy);
+            margin-bottom: 15px;
+        }
+
+        /* --- Rajonų Galerija (Grid su Hover) --- */
+        .neighborhoods {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .neighborhoods h2 {
+            text-align: center;
+            color: var(--navy);
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 31, 63, 0.9));
+            padding: 20px;
+            color: var(--white);
+        }
+
+        .overlay h3 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--navy);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            color: var(--white);
+            margin: 0 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            color: var(--red);
+        }
+
+        /* --- Mobilus Pritaikymas --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Sekcija -->
+    <header class="hero">
+        <h1>Discover London</h1>
+        <p>Your ultimate adventure awaits in the heart of the UK.</p>
+        <a href="#plan" class="cta-button">Plan Your Trip</a>
+    </header>
+
+    <!-- Apie Sekcija -->
+    <section class="about">
+        <h2>Why Visit London?</h2>
+        <p>From historic palaces to modern skyscrapers, London is a city where history and innovation meet. Whether you're a foodie, an art lover, or a history buff, there's a corner of this vibrant city waiting just for you.</p>
+    </section>
+
+    <!-- Lankytinos Vietos -->
+    <section class="attractions">
+        <h2 style="text-align: center; color: var(--navy); margin-bottom: 40px; font-size: 2.5rem;">Top Attractions</h2>
+        <div class="attractions-container">
+            <div class="card">
+                <h3>Big Ben</h3>
+                <p>The iconic clock tower that stands as a symbol of the UK. A must-see for every visitor.</p>
+            </div>
+            <div class="card">
+                <h3>London Eye</h3>
+                <p>Get a bird's-eye view of the entire city from this massive observation wheel on the Thames.</p>
+            </div>
+            <div class="card">
+                <h3>Tower Bridge</h3>
+                <p>Walk across the glass floor and learn the history of London's most famous bridge.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rajonų Galerija -->
+    <section class="neighborhoods">
+        <h2>Explore the Neighborhoods</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1543886567-425f164627d3?auto=format&fit=crop&w=800&q=80" alt="Soho">
+                <div class="overlay">
+                    <h3>Soho</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1605806616949-1e87b487cb2a?auto=format&fit=crop&w=800&q=80" alt="Camden">
+                <div class="overlay">
+                    <h3>Camden</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1563810174-8848d65de7f1?auto=format&fit=crop&w=800&q=80" alt="Notting Hill">
+                <div class="overlay">
+                    <h3>Notting Hill</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600868884968-07e3a95d033e?auto=format&fit=crop&w=800&q=80" alt="Greenwich">
+                <div class="overlay">
+                    <h3>Greenwich</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=80" alt="Covent Garden">
+                <div class="overlay">
+                    <h3>Covent Garden</h3>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80" alt="Shoreditch">
+                <div class="overlay">
+                    <h3>Shoreditch</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Discover London Campaign. All rights reserved.</p>
+        <div class="social-links">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Twitter</a>
+        </div>
+    </footer>
+
+</body>
+</html>
